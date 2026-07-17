@@ -114,17 +114,13 @@ Both products share the same **mobile DNA**: Flutter monorepo (`app` + `commons`
 
 ### P0 — Security & App Store readiness
 
-1. **Fail-closed API security**  
-   Split public routes (`/api/public/**`: login, register, health) from protected (`/api/**`). JWT filter must reject missing/invalid tokens and populate `SecurityContext`.
-
-2. **Upgrade password hashing**  
-   Replace MD5 with bcrypt or Argon2; migrate existing hashes on next login or forced reset.
+~~1. Fail-closed Spring Security~~ — **diferido** (no prioritario por ahora; reevaluar solo si el usuario lo pide).  
+~~2. Upgrade password hashing (MD5 → bcrypt/Argon2)~~ — **diferido** (no prioritario por ahora; reevaluar solo si el usuario lo pide).
 
 3. **Fix Google / social auth**  
    Verify ID token server-side; issue real JWT; remove hardcoded password fallbacks and `noAccessToken`.
 
-4. **Account deletion**  
-   Implement self-service delete (Apple Guideline) with cascade of user orders/PII policy.
+4. **Account deletion** — **hecho** (`POST /api/auth/users/deleteAccount` + pantalla Eliminar cuenta en drawer).
 
 5. **Remove secrets from repo**  
    JWT secret, DB passwords, SendGrid keys → env / secret manager only.
@@ -193,7 +189,7 @@ Both products share the same **mobile DNA**: Flutter monorepo (`app` + `commons`
 ## 7. Suggested adoption roadmap (pragmatic)
 
 **Sprint A — Trust & store readiness**  
-P0 items 1–5 (security perimeter, hashing, social auth, delete account, secrets).
+P0 items 3–5 (social auth, delete account, secrets). *(Fail-closed security y bcrypt diferidos.)*
 
 **Sprint B — Mobile session UX**  
 P1 items 6–9 (global session bus, splash bootstrap, storage recovery, logout consistency).
